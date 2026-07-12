@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <h1>change text using dom</h1>
+    <h2 id="title">old heading</h2>
+    <button onclick="changeText()">change text</button>
+    <script>
+        function changeText() {
+            document.getElementById('title').innerHTML = "new heading";
+        }
+    </script>
+    <hr>
+
+    <!-- <h1>change text color using dom</h1>
+    <h2 id="msg">hello its gajanan</h2>
+     <button onclick="changecolor()">change text</button>
+     <script>
+         function changecolor(){
+            document.getElementById('title').innerHTML="new heading";
+        }
+     </script> -->
+    <!-- <h1>change image using dom</h1>
+     <img src="images/logo1.png" id="myImg" width="2304"/>
+      <button onclick="changeImage()">change image</button>
+      <script>
+        function changeImage(){
+            document.getElementById('myImg').src="images/logo2.jpg"
+        }
+      </script>
+       -->
+    <!-- <h1>input from use and display</h1>
+     <input type="text"placeholder="enter name" id="nameinput"/>
+     <button onclick="showName()">submit</button>
+     <h2 style="color: crimson" id="output"></h2>
+     <script>
+
+     </script> -->
+
+    <!-- <h2>change font size</h2>
+    <p id="paral">Lorem ipsum, dolor sit amet consectetur adipisicing elit. Dolorem odio dicta, vitae unde praesentium
+        ipsa tempore dolores nihil possimus dolor aliquid consectetur ad maiores perspiciatis quam repellat officiis
+        mollitia harum.</p>
+        <button onclick="increase()">+</button>
+        <button onclick="decrease()">-</button>
+        <script>
+            let size=10;
+            function increase(){
+                document.getElementById('paral').style
+
+            }
+        </script> -->
+    <h1>welcome to my website</h1>
+    <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Alias, dolores, expedita omnis amet natus recusandae
+        atque nisi incidunt tenetur doloremque laudantium delectus. Exercitationem amet quidem quia fuga eaque labore
+        corporis!</p>
+    <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Minus, minima quae similique odit laboriosam a
+        praesentium ipsum nostrum asperiores facilis sint omnis, aperiam id delectus qui recusandae quia, ea veniam.</p>
+        <button onclick="tooglettheme()">tooglettheme</button>
+        <style>
+            body{
+                background-color: aliceblue;
+                color: black;
+                transition: 1s;
+            }
+            .dark-mode{
+              background-color: black;
+              color: cornsilk;
+
+            }
+        </style>
+        <script>
+            const tooglettheme=()=>document.body.classList.toggle
+            ("dark-mode");
+        </script>
+</body>
+
+</html>

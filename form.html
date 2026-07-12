@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Contact Form</title>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #fe4fbe, #00f1fe);
+        }
+
+        .container {
+            width: 420px;
+            padding: 35px;
+            border-radius: 20px;
+            background: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(15px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+
+        h1 {
+            text-align: center;
+            color: white;
+            margin-bottom: 25px;
+            font-size: 32px;
+            text-shadow: 2px 2px 5px black;
+        }
+
+        .input-box {
+            position: relative;
+            margin-bottom: 18px;
+        }
+
+        .input-box i {
+            position: absolute;
+            left: 12px;
+            top: 14px;
+            color: #2563eb;
+        }
+
+        .input-box input,
+        .input-box textarea {
+            width: 100%;
+            padding: 12px 12px 12px 40px;
+            border: none;
+            outline: none;
+            border-radius: 10px;
+            font-size: 14px;
+        }
+
+        .input-box textarea {
+            resize: none;
+        }
+
+        .input-box input:focus,
+        .input-box textarea:focus {
+            box-shadow: 0 0 8px #2563eb;
+        }
+
+        .gender {
+            color: white;
+            margin-bottom: 15px;
+        }
+
+        .gender input {
+            margin-left: 10px;
+        }
+
+        .terms {
+            color: white;
+            font-size: 14px;
+            margin-bottom: 20px;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            border: none;
+            border-radius: 10px;
+            background: #2563eb;
+            color: white;
+            font-size: 17px;
+            cursor: pointer;
+            transition: 0.4s;
+        }
+
+        button:hover {
+            background: #1d4ed8;
+            transform: scale(1.03);
+            box-shadow: 0 0 15px white;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <h1>Contact Form</h1>
+        <form onsubmit="return validate()">
+            <div class="input-box">
+                <i class="fa-solid fa-user"></i>
+                <input type="text" id="name" name="name" placeholder="Enter your full name">
+                <span class="text-danger" id="nameerror"></span>
+            </div>
+            <div class="input-box">
+                <i class="fa-solid fa-envelope"></i>
+                <input type="email" id="email" name="email" placeholder="Enter your email">
+                <span class="text-danger" id="emailerror"></span>
+            </div>
+            <div class="input-box">
+                <i class="fa-solid fa-phone"></i>
+                <input type="number" id="mobile" name="mobile" placeholder="Enter mobile number">
+                <span class="text-danger" id="mobileerror"></span>
+            </div>
+            <div class="input-box">
+                <i class="fa-solid fa-lock"></i>
+                <input type="password" id="password" name="password" placeholder="Enter password">
+                <span class="text-danger" id="passworderror"></span>
+            </div>
+            <div class="input-box">
+                <i class="fa-solid fa-lock"></i>
+                <input type="conferm password" id="conform password" name="password" placeholder="Confirm password">
+                <span class="text-danger" id="conformpassworderror"></span>
+            </div>
+            <div class="input-box">
+                <i class="fa-solid fa-message"></i>
+                <textarea rows="4" id="meassage" name="meassage" placeholder="Enter your message"></textarea>
+                <span class="text-danger" id="meassageerror"></span>
+            </div>
+            <div class="gender">
+                Gender:
+                <input type="radio" name="gender" id="mail"> Male
+                <input type="radio" name="gender" id="female"> Female
+                <input type="radio" name="gender" id="Other"> Other
+                <span class="text-danger" id="gendererror"></span>
+            </div>
+            <div class="terms">
+                <input type="checkbox" id="terms" name="terms">
+                I agree to terms & conditions
+                <span class="text-danger" id="termserror"></span>
+            </div>
+            <button type="submit">Submit</button>
+        </form>
+    </div>
+    <script>
+        function validate() {
+            const name = document.getElementById("name").value.trim();
+            const email = document.getElementById("email").value.trim();
+            const mobile = document.getElementById("mobile").value.trim();
+            const password = document.getElementById("password").value.trim();
+            const conformpassword = document.getElementById("conformpassword").value.trim();
+            const meassage = document.getElementById("meassage").value.trim();
+            const gender = document.getElementById("gender").value.trim();
+            const terms = document.getElementById("terms").value.trim();
+
+
+            const nameerror = document.getElementById("nameerror");
+            const emailerror = document.getElementById("emailerror");
+            const mobileerror = document.getElementById("mobileerrorerror");
+            const passworderror = document.getElementById("passworderror")
+            const conformpassworderror = document.getElementById("conformpassworderror");
+            const meassageerror = document.getElementById("meassageerror");
+            const gendererror = document.getElementById("gendererror");
+            const termserror = document.getElementById("termserror");
+
+            // Name Validation
+            if (name === "") {
+                nameError.textContent = "Please Enter Your Name.";
+                isValid = false;
+            } else if (name.length < 2) {
+                nameError.textContent = "Please enter at least 2 characters.";
+                isValid = false;
+            } else {
+                nameError.textContent = "";
+            }
+
+            // Email Validation
+            if (email === "") {
+                emailError.textContent = "Please Enter Your Email.";
+                isValid = false;
+            } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+                emailError.textContent = "Please Enter a Valid Email.";
+                isValid = false;
+            } else {
+                emailError.textContent = "";
+            }
+
+            // Mobile Validation
+            if (mobile === "") {
+                mobileError.textContent = "Please Enter Your Mobile Number.";
+                isValid = false;
+            } else if (!/^[0-9]{10}$/.test(mobile)) {
+                mobileError.textContent = "Please Enter a Valid 10-digit Mobile Number.";
+                isValid = false;
+            } else {
+                mobileError.textContent = "";
+            }
+
+            // Password Validation
+            if (password === "") {
+                passwordError.textContent = "Please Enter Password.";
+                isValid = false;
+            } else if (password.length < 6) {
+                passwordError.textContent = "Password must be at least 6 characters.";
+                isValid = false;
+            } else {
+                passwordError.textContent = "";
+            }
+
+            // Confirm Password Validation
+            if (confirmPassword === "") {
+                confirmPasswordError.textContent = "Please Confirm Your Password.";
+                isValid = false;
+            } else if (password !== confirmPassword) {
+                confirmPasswordError.textContent = "Passwords do not match.";
+                isValid = false;
+            } else {
+                confirmPasswordError.textContent = "";
+            }
+
+            // Message Validation
+            if (message === "") {
+                messageError.textContent = "Please Enter Your Message.";
+                isValid = false;
+            } else {
+                messageError.textContent = "";
+            }
+
+            // Gender Validation
+            if (!gender) {
+                genderError.textContent = "Please Select Gender.";
+                isValid = false;
+            } else {
+                genderError.textContent = "";
+            }
+
+            // Agree Checkbox Validation
+            if (!agree.checked) {
+                agreeError.textContent = "Please Accept Terms and Conditions.";
+                isValid = false;
+            } else {
+                agreeError.textContent = "";
+            }
+        }
+    </script>
+</body>
+
+</html>
